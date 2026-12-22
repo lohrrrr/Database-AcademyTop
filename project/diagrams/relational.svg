@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="830" viewBox="0 0 1400 830" role="img" aria-labelledby="title desc">
+  <title id="title">Реляционная схема из 12 таблиц</title>
+  <desc id="desc">Физические таблицы PostgreSQL и основные связи внешних ключей.</desc>
+  <defs>
+    <style>
+      text { font-family: "DejaVu Sans", sans-serif; fill: #202a32; }
+      .title { font-size: 25px; font-weight: 700; }
+      .table-name { font-size: 15px; font-weight: 700; }
+      .cols { font-size: 11px; }
+      .line { fill: none; stroke: #78868d; stroke-width: 2; }
+      .box { stroke-width: 2; rx: 8; }
+    </style>
+  </defs>
+  <rect width="1400" height="830" fill="#f7f8f6"/>
+  <text x="40" y="45" class="title">Реляционная схема PostgreSQL · 12 таблиц</text>
+  <g class="line">
+    <path d="M270 153 H300"/><path d="M525 153 H555"/><path d="M780 153 H810"/>
+    <path d="M270 363 H300"/><path d="M525 363 H555"/><path d="M780 363 H810"/>
+    <path d="M270 573 H300"/><path d="M525 573 H555"/><path d="M780 573 H810"/>
+    <path d="M412 218 V298"/><path d="M667 218 V298"/><path d="M922 218 V298"/>
+    <path d="M412 428 V508"/><path d="M667 428 V508"/><path d="M922 428 V508"/>
+    <path d="M270 153 H130 V298"/><path d="M130 363 V508"/>
+    <path d="M780 363 H790 V573"/>
+  </g>
+  <g>
+    <g transform="translate(40 88)"><rect class="box" width="230" height="130" fill="#d9eee9" stroke="#168b82"/><text x="12" y="25" class="table-name">categories</text><text x="12" y="50" class="cols">PK id · UQ name</text><text x="12" y="69" class="cols">FK parent_id → categories</text></g>
+    <g transform="translate(300 88)"><rect class="box" width="225" height="130" fill="#d9eee9" stroke="#168b82"/><text x="12" y="25" class="table-name">products</text><text x="12" y="50" class="cols">PK id · UQ sku, barcode</text><text x="12" y="69" class="cols">FK category_id</text><text x="12" y="88" class="cols">min_stock · price</text></g>
+    <g transform="translate(555 88)"><rect class="box" width="225" height="130" fill="#d9eee9" stroke="#168b82"/><text x="12" y="25" class="table-name">warehouses</text><text x="12" y="50" class="cols">PK id · UQ name</text><text x="12" y="69" class="cols">address · is_active</text></g>
+    <g transform="translate(810 88)"><rect class="box" width="225" height="130" fill="#d9eee9" stroke="#168b82"/><text x="12" y="25" class="table-name">cells</text><text x="12" y="50" class="cols">PK id · FK warehouse_id</text><text x="12" y="69" class="cols">zone · rack · shelf</text><text x="12" y="88" class="cols">UQ склад + адрес</text></g>
+
+    <g transform="translate(40 298)"><rect class="box" width="230" height="130" fill="#cfe7e1" stroke="#168b82"/><text x="12" y="25" class="table-name">stock</text><text x="12" y="50" class="cols">PK id · FK product_id</text><text x="12" y="69" class="cols">FK warehouse_id, cell_id</text><text x="12" y="88" class="cols">quantity · reserved</text></g>
+    <g transform="translate(300 298)"><rect class="box" width="225" height="130" fill="#e4edf6" stroke="#3d7099"/><text x="12" y="25" class="table-name">orders</text><text x="12" y="50" class="cols">PK id · UQ order_number</text><text x="12" y="69" class="cols">FK warehouse_id</text><text x="12" y="88" class="cols">created_at · status</text></g>
+    <g transform="translate(555 298)"><rect class="box" width="225" height="130" fill="#e4edf6" stroke="#3d7099"/><text x="12" y="25" class="table-name">order_items</text><text x="12" y="50" class="cols">PK id · FK order_id</text><text x="12" y="69" class="cols">FK product_id</text><text x="12" y="88" class="cols">quantity · price · UQ pair</text></g>
+    <g transform="translate(810 298)"><rect class="box" width="225" height="130" fill="#f7e8d2" stroke="#bd7628"/><text x="12" y="25" class="table-name">shipments</text><text x="12" y="50" class="cols">PK id · FK warehouse_id</text><text x="12" y="69" class="cols">supplier · arrived_at</text><text x="12" y="88" class="cols">status</text></g>
+
+    <g transform="translate(40 508)"><rect class="box" width="230" height="130" fill="#f7e8d2" stroke="#bd7628"/><text x="12" y="25" class="table-name">shipment_items</text><text x="12" y="50" class="cols">PK id · FK shipment_id</text><text x="12" y="69" class="cols">FK product_id</text><text x="12" y="88" class="cols">quantity · cost · UQ pair</text></g>
+    <g transform="translate(300 508)"><rect class="box" width="225" height="130" fill="#f7e8d2" stroke="#bd7628"/><text x="12" y="25" class="table-name">transfers</text><text x="12" y="50" class="cols">PK id · FK source_wh_id</text><text x="12" y="69" class="cols">FK target_wh_id · status</text><text x="12" y="88" class="cols">moved_at</text></g>
+    <g transform="translate(555 508)"><rect class="box" width="225" height="130" fill="#f7e8d2" stroke="#bd7628"/><text x="12" y="25" class="table-name">transfer_items</text><text x="12" y="50" class="cols">PK id · FK transfer_id</text><text x="12" y="69" class="cols">FK product_id</text><text x="12" y="88" class="cols">quantity · UQ pair</text></g>
+    <g transform="translate(810 508)"><rect class="box" width="225" height="130" fill="#f7e8d2" stroke="#bd7628"/><text x="12" y="25" class="table-name">write_offs</text><text x="12" y="50" class="cols">PK id · FK warehouse_id</text><text x="12" y="69" class="cols">FK product_id · quantity</text><text x="12" y="88" class="cols">reason · created_at</text></g>
+  </g>
+  <text x="40" y="700" class="cols">Линии показывают основные зависимости внешних ключей; связи документов «многие ко многим» раскрыты в таблицах строк.</text>
+  <text x="40" y="724" class="cols">Точные типы, ограничения и индексы приведены в этапах 3–5 и файле schema.sql.</text>
+</svg>

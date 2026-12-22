@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" role="img" aria-labelledby="title desc">
+  <title id="title">Концептуальная модель складского учёта</title>
+  <desc id="desc">Связи товаров, категорий, складов, остатков и документов интернет-магазина.</desc>
+  <defs>
+    <style>
+      text { font-family: "DejaVu Sans", sans-serif; fill: #202a32; }
+      .title { font-size: 25px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 700; }
+      .attrs { font-size: 13px; }
+      .edge-label { font-size: 12px; fill: #455660; }
+      .edge { fill: none; stroke-width: 2; }
+      .node { stroke-width: 2; rx: 12; }
+    </style>
+  </defs>
+  <rect width="1400" height="780" fill="#f7f8f6"/>
+  <text x="44" y="48" class="title">Концептуальная модель · складской учёт интернет-магазина</text>
+  <g class="edge" stroke="#168b82">
+    <path d="M270 161 H350"/><path d="M535 161 H615"/><path d="M800 161 H880"/>
+    <path d="M270 355 H350"/><path d="M535 355 H615"/><path d="M800 355 H880"/>
+    <path d="M270 550 H350"/><path d="M535 550 H615"/><path d="M800 550 H880"/>
+    <path d="M440 211 V305"/><path d="M710 211 V305"/><path d="M975 211 V305"/>
+    <path d="M440 405 V500"/><path d="M710 405 V500"/><path d="M975 405 V500"/>
+    <path d="M1090 211 V305 H1120"/><path d="M1090 405 V500 H1120"/>
+  </g>
+  <g class="edge-label" text-anchor="middle">
+    <text x="310" y="151">иерархия</text><text x="575" y="151">категория</text><text x="840" y="151">учёт</text>
+    <text x="310" y="345">содержит</text><text x="575" y="345">заказывает</text><text x="840" y="345">строки</text>
+    <text x="310" y="540">оформляет</text><text x="575" y="540">поставляет</text><text x="840" y="540">содержит</text>
+    <text x="450" y="264">классифицирует</text><text x="722" y="264">содержит ячейки</text><text x="988" y="264">остатки</text>
+    <text x="450" y="458">позиции</text><text x="722" y="458">позиции</text><text x="988" y="458">актирует</text>
+  </g>
+  <g>
+    <rect class="node" x="70" y="105" width="200" height="105" fill="#d9eee9" stroke="#168b82"/>
+    <text x="91" y="142" class="label">Категория</text><text x="91" y="170" class="attrs">название · родитель</text>
+    <rect class="node" x="350" y="105" width="185" height="105" fill="#d9eee9" stroke="#168b82"/>
+    <text x="371" y="142" class="label">Товар</text><text x="371" y="170" class="attrs">SKU · штрихкод · цена</text>
+    <rect class="node" x="615" y="105" width="185" height="105" fill="#d9eee9" stroke="#168b82"/>
+    <text x="636" y="142" class="label">Остаток</text><text x="636" y="170" class="attrs">факт · резерв · доступно*</text>
+    <rect class="node" x="880" y="105" width="200" height="105" fill="#d9eee9" stroke="#168b82"/>
+    <text x="901" y="142" class="label">Склад</text><text x="901" y="170" class="attrs">название · адрес</text>
+    <rect class="node" x="1120" y="105" width="210" height="105" fill="#d9eee9" stroke="#168b82"/>
+    <text x="1141" y="142" class="label">Ячейка</text><text x="1141" y="170" class="attrs">зона · стеллаж · полка</text>
+
+    <rect class="node" x="70" y="305" width="200" height="105" fill="#e4edf6" stroke="#3d7099"/>
+    <text x="91" y="342" class="label">Заказ</text><text x="91" y="370" class="attrs">номер · статус · клиент</text>
+    <rect class="node" x="350" y="305" width="185" height="105" fill="#e4edf6" stroke="#3d7099"/>
+    <text x="371" y="342" class="label">Позиция заказа</text><text x="371" y="370" class="attrs">количество · цена фиксации</text>
+    <rect class="node" x="615" y="305" width="185" height="105" fill="#e4edf6" stroke="#3d7099"/>
+    <text x="636" y="342" class="label">Поставка</text><text x="636" y="370" class="attrs">поставщик · дата · статус</text>
+    <rect class="node" x="880" y="305" width="200" height="105" fill="#e4edf6" stroke="#3d7099"/>
+    <text x="901" y="342" class="label">Строка поставки</text><text x="901" y="370" class="attrs">количество · себестоимость</text>
+    <rect class="node" x="1120" y="305" width="210" height="105" fill="#e4edf6" stroke="#3d7099"/>
+    <text x="1141" y="342" class="label">Списание</text><text x="1141" y="370" class="attrs">количество · причина</text>
+
+    <rect class="node" x="70" y="500" width="200" height="105" fill="#f7e8d2" stroke="#bd7628"/>
+    <text x="91" y="537" class="label">Перемещение</text><text x="91" y="565" class="attrs">откуда · куда · статус</text>
+    <rect class="node" x="350" y="500" width="185" height="105" fill="#f7e8d2" stroke="#bd7628"/>
+    <text x="371" y="537" class="label">Строка перемещения</text><text x="371" y="565" class="attrs">товар · количество</text>
+    <rect class="node" x="615" y="500" width="185" height="105" fill="#f7e8d2" stroke="#bd7628"/>
+    <text x="636" y="537" class="label">Клиент</text><text x="636" y="565" class="attrs">оформляет заказ</text>
+    <rect class="node" x="880" y="500" width="200" height="105" fill="#f7e8d2" stroke="#bd7628"/>
+    <text x="901" y="537" class="label">Поставщик</text><text x="901" y="565" class="attrs">внешний контрагент</text>
+  </g>
+  <text x="70" y="665" class="attrs">* Доступный остаток является вычисляемым атрибутом: физический остаток минус резерв.</text>
+  <text x="70" y="694" class="attrs">Позиции заказов, поставок и перемещений — ассоциативные сущности со своими атрибутами.</text>
+</svg>
